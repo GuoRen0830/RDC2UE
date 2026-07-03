@@ -1,0 +1,17 @@
+# RenderDoc exporter runtime settings / outputs
+RDC2UEExporter/rdc2ue_settings.json
+RDC2UEExporter/ExportResults/
+RDC2UEExporter/*_range_*_*/
+RDC2UEExporter/__pycache__/
+
+# UE generated files
+RDC2UEImporter/Binaries/
+RDC2UEImporter/Intermediate/
+RDC2UEImporter/Saved/
+RDC2UEImporter/DerivedDataCache/
+
+# IDE / system
+.vs/
+.vscode/
+*.sln
+.DS_Store

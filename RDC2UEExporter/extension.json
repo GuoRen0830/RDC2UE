@@ -1,0 +1,8 @@
+{
+    "extension_api": 1,
+    "name": "RDC2UE",
+    "version": "1.0",
+    "description": "Export RenderDoc draw ranges for UE scene reconstruction.",
+    "author": "ziziyang",
+    "url": ""
+}

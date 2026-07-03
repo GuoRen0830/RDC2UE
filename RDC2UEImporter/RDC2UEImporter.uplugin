@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "RDC2UEImporter",
+	"Description": "Import RenderDoc exported scene into UE as StaticMesh assets.",
+	"Category": "Other",
+	"CreatedBy": "ziziyang",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "RDC2UEImporter",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	]
+}
