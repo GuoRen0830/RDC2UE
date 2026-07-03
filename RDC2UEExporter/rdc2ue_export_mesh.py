@@ -281,6 +281,14 @@ def pad_values(values, component_count, defaults):
     return tuple(result)
 
 
+def is_nonzero_clip_position(clip_position, epsilon=1.0e-8):
+    """判断原始 gl_Position/SV_Position 是否有效非零。"""
+    if not all(math.isfinite(float(value)) for value in clip_position):
+        return False
+
+    return any(abs(float(value)) > epsilon for value in clip_position)
+
+
 def read_standard_vertex(raw_bytes, vertex_index, vertex_stride, standard_layout, inv_view_proj):
     position_values = read_packed_output(
         raw_bytes,
@@ -347,6 +355,7 @@ def read_standard_vertex(raw_bytes, vertex_index, vertex_stride, standard_layout
         tangent_values[3],
         normal_values[:3],
         uv_values[:2],
+        clip_position,
     )
 
 
@@ -442,6 +451,7 @@ def create_empty_mesh_data(varying_layout):
         "binormalSigns": [],
         "normals": [],
         "uvs": [],
+        "_nonZeroClipPositionCount": 0,
         "varyings": {
             varying["meshAttribute"]: []
             for varying in varying_layout
@@ -459,13 +469,16 @@ def append_vertex_from_vsout(
     inv_view_proj
 ):
     """读取一个顶点的属性"""
-    position, tangent, binormal_sign, normal, uv = read_standard_vertex(
+    position, tangent, binormal_sign, normal, uv, clip_position = read_standard_vertex(
         raw_bytes,
         vertex_index,
         vertex_stride,
         standard_layout,
         inv_view_proj
     )
+
+    if is_nonzero_clip_position(clip_position):
+        mesh_data["_nonZeroClipPositionCount"] += 1
 
     mesh_data["positions"].append(position)
     mesh_data["tangents"].append(tangent)
@@ -794,6 +807,9 @@ def export_mesh(ctx, draw_ctx, varying_inputs):
             ctx.inv_view_proj,
             ctx.options.flip_winding
         )
+
+    if mesh_data.get("_nonZeroClipPositionCount", 0) <= 0:
+        raise RuntimeError("gl_Position 全为 0，跳过该 draw")
 
     varying_fold = None
     final_varying_layout = varying_layout
