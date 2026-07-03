@@ -124,15 +124,18 @@ UE 中新建一个默认关卡，删去初始 mesh 后再进行导入。在插�
 ```
 
 ## 3. 注意事项
-### 3.1 VP矩阵
-Mobile 平台目前要求手动输入 ViewProj 矩阵，具体 ViewProj 矩阵可以人工分析场景中任一 Vertex Shader ，查找相应 constant buffer 获取。
+### 3.1 导出范围
+PC 端目前仅支持导出 BasePass（7 Targets + Depth） ；Mobile 端仅支持导出普通颜色 Pass（1 Targets + Depth）。
 
-### 3.2 双端材质重建差异
+### 3.2 VP矩阵
+Mobile 端目前要求手动输入 ViewProj 矩阵，具体 ViewProj 矩阵可以人工分析场景中任一 Vertex Shader ，查找相应 constant buffer 获取。
+
+### 3.3 双端材质重建差异
 PC 端导出的材质使用正常光照模型，材质会连接 BaseColor、Normal、Roughness、Metallic、Specular 属性，导入 UE 后可以在场景光照下查看重建效果。
-Mobile 端导出的材质使用不受光模型（Unlit），颜色主要来自导出的最终颜色结果，不受 UE 场景灯光影响。
+Mobile 端导出的材质使用不受光模型（Unlit），颜色主要为原 shader 中受光前的颜色结果，不受 UE 场景灯光影响。
 PC 与 Mobile 双端都会尝试导出遮罩材质，但目前遮罩值为固定近似值，因此植被、透明边缘等材质的裁剪效果可能与原场景存在一定差异。
 
-### 3.3 部分重建失败
+### 3.4 部分重建失败
 如果某些 Shader 使用了暂不支持的路径，例如复杂虚拟纹理、特殊 Buffer、特殊 Load 路径等，工具可能会创建未连线材质或仅导入 Mesh。
 这种情况下，Mesh 仍会尽量导入，具体原因可查看：
 
@@ -141,5 +144,5 @@ rdc2ue_export_log.txt
 rdc2ue_import_log.txt
 ```
 
-### 3.4 PC 重建 DBuffer 处理
+### 3.5 PC 重建 DBuffer 处理
 PC 平台默认自动检查并替换屏幕空间 DBuffer 贴图，如果导出侧提示替换失败，需要人工替换导出的三张 DBuffer 贴图为中性化贴图（纯黑纹理替换颜色贴图或者灰色纹理替换法线贴图）。
